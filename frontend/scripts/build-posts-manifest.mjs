@@ -23,13 +23,10 @@ function walk(dir) {
 }
 
 function parseFrontmatter(content) {
-  if (!content.startsWith('---')) return { data: {}, body: content }
-
-  const end = content.indexOf('\n---', 3)
-  if (end === -1) return { data: {}, body: content }
-
-  const raw = content.slice(3, end).trim()
-  const body = content.slice(end + 4).trimStart()
+  const header = content.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)
+  if (!header) return { data: {}, body: content }
+  const raw = header[1].trim()
+  const body = content.slice(header[0].length).trimStart()
   const data = {}
   let currentKey = ''
 
@@ -60,20 +57,20 @@ function titleFromBody(body, fallback) {
   return body.match(/^#\s+(.+)$/m)?.[1].trim() || fallback
 }
 
-function summaryFromBody(body) {
-  const cleaned = body
-    .replace(/^---[\s\S]*?---\s*/, '')
-    .replace(/^>\s.*$/gm, '')
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/!\[[^\]]*]\([^)]+\)/g, '')
-    .replace(/<[^>]+>/g, '')
+function summaryFromBody(body, title) {
+  const paragraphs = body
+    .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*\r?$/gm, '')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/<\/?[a-zA-Z][^>\n]*>/g, '')
     .split(/\r?\n/)
-    .map((line) => line.replace(/^#+\s*/, '').trim())
-    .filter(Boolean)
-    .find((line) => !line.startsWith('|') && !line.includes('文章链接：'))
-
-  if (!cleaned) return '这篇文章还没有摘要。'
-  return cleaned.length > 120 ? `${cleaned.slice(0, 120)}...` : cleaned
+    .map((line) => line.trim())
+    .filter((line) => !/^[#>|<]/.test(line))
+    .map((line) => line.replace(/^(?:[-+*]|\d+\.)\s+/, '').replace(/\*\*|`/g, '').trim())
+    .filter((line) => line && line !== title && /[\p{L}]/u.test(line))
+  const text = paragraphs.find((line) => line.length >= 20) || paragraphs[0] || ''
+  const firstSentence = text.match(/^.{20,100}?[。！？]/u)?.[0]
+  return firstSentence || (text.length > 100 ? `${text.slice(0, 100)}…` : text)
 }
 
 function dateFromContent(content, fallback = '') {
@@ -107,45 +104,58 @@ const indexFiles = walk(postsRoot)
   .filter((file) => path.basename(file) === 'index.md')
   .sort()
 
-const posts = indexFiles.map((file, index) => {
+const slugs = new Map()
+const categories = new Map()
+const tagsByName = new Map()
+const posts = []
+for (const file of indexFiles) {
+  const content = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')
+  const { data, body } = parseFrontmatter(content)
+  if (unquote(String(data.status || 'published')) !== 'published') continue
+
+  const index = posts.length
   const relativeParts = path.relative(postsRoot, file).split(path.sep)
   const categorySlug = relativeParts[0]
   const directoryName = relativeParts.at(-2) || `post-${index + 1}`
-  const content = fs.readFileSync(file, 'utf8')
-  const { data, body } = parseFrontmatter(content)
+  const slug = unquote(String(data.slug || slugify(`${categorySlug}-${directoryName}`, `post-${index + 1}`)))
+  if (slugs.has(slug)) {
+    throw new Error(`Duplicate blog slug "${slug}": ${slugs.get(slug)} and ${file}. Set a unique slug in frontmatter.`)
+  }
+  slugs.set(slug, file)
   const title = unquote(String(data.title || titleFromBody(body, directoryName)))
   const categoryName = categoryNames[categorySlug] || categorySlug
+  if (!categories.has(categorySlug)) {
+    categories.set(categorySlug, { id: categories.size + 1, name: categoryName, slug: categorySlug })
+  }
+  const category = categories.get(categorySlug)
   const date = unquote(String(data.date || dateFromContent(content)))
   const tags = Array.isArray(data.tags) && data.tags.length > 0
     ? data.tags
     : [categoryName]
 
-  return {
+  posts.push({
     id: index + 1,
     title,
-    slug: unquote(String(data.slug || slugify(`${categorySlug}-${directoryName}`, `post-${index + 1}`))),
-    summary: unquote(String(data.summary || summaryFromBody(body))),
+    slug,
+    summary: data.summary ? unquote(String(data.summary)) : summaryFromBody(body, title),
     cover_url: unquote(String(data.cover_url || '')),
     content: '',
     content_path: publicPath(file),
-    status: unquote(String(data.status || 'published')),
-    featured: String(data.featured || '').trim() === 'true' || index < 3,
-    category_id: index + 1,
-    category: {
-      id: index + 1,
-      name: categoryName,
-      slug: categorySlug,
-    },
-    tags: tags.map((name, tagIndex) => ({
-      id: index * 100 + tagIndex + 1,
-      name: unquote(String(name)),
-      slug: slugify(String(name), `tag-${index}-${tagIndex}`),
-    })),
+    status: 'published',
+    featured: data.featured == null ? index < 3 : unquote(String(data.featured)) === 'true',
+    category_id: category.id,
+    category,
+    tags: [...new Set(tags)].map((name) => {
+      if (!tagsByName.has(name)) {
+        tagsByName.set(name, { id: tagsByName.size + 1, name, slug: slugify(name, 'tag') })
+      }
+      return tagsByName.get(name)
+    }),
     published_at: date || null,
     created_at: date,
     updated_at: date,
-  }
-}).filter((post) => post.status === 'published')
+  })
+}
 
 fs.writeFileSync(outputPath, `${JSON.stringify(posts, null, 2)}\n`)
 console.log(`Generated ${path.relative(process.cwd(), outputPath)} with ${posts.length} posts.`)

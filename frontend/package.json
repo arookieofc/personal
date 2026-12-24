@@ -8,8 +8,7 @@
     "build": "npm run posts:manifest && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "posts:manifest": "node scripts/build-posts-manifest.mjs",
-    "sync:github": "node scripts/sync-github-contributions.mjs"
+    "posts:manifest": "node scripts/build-posts-manifest.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.17.0",

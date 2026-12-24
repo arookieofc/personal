@@ -3,7 +3,7 @@
     "id": 1,
     "title": "技巧 双指针",
     "slug": "algorithms-01",
-    "summary": "技巧 双指针",
+    "summary": "(我们这里的指针并不是指向地址的指针而是数组的下标指针)双指针是利用数组的多个数组下标同时移动而减小遍历数组次数的一种技巧",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/algorithms/01_%E6%8A%80%E5%B7%A7%20%E5%8F%8C%E6%8C%87%E9%92%88/index.md",
@@ -19,7 +19,7 @@
       {
         "id": 1,
         "name": "算法",
-        "slug": "tag-0-0-lmam"
+        "slug": "tag-lmam"
       }
     ],
     "published_at": "2023-11-19",
@@ -30,23 +30,23 @@
     "id": 2,
     "title": "KMP算法",
     "slug": "algorithms-02-kmp",
-    "summary": "KMP算法",
+    "summary": "KMP是一种字符串的匹配方法与之相同的算法还有BF(暴力解法),BM算法,Sunday算法",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/algorithms/02_KMP%E7%AE%97%E6%B3%95/index.md",
     "status": "published",
     "featured": true,
-    "category_id": 2,
+    "category_id": 1,
     "category": {
-      "id": 2,
+      "id": 1,
       "name": "算法",
       "slug": "algorithms"
     },
     "tags": [
       {
-        "id": 101,
+        "id": 1,
         "name": "算法",
-        "slug": "tag-1-0-lmam"
+        "slug": "tag-lmam"
       }
     ],
     "published_at": "2024-07-17",
@@ -57,23 +57,23 @@
     "id": 3,
     "title": "二分查找",
     "slug": "algorithms-03",
-    "summary": "二分查找",
+    "summary": "二分查找即将我们要查找的一组数据(有序)每次都比较这组数据(我们每次查找后会更新数据)的最小值与最大值来更新数据区间",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/algorithms/03_%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE/index.md",
     "status": "published",
     "featured": true,
-    "category_id": 3,
+    "category_id": 1,
     "category": {
-      "id": 3,
+      "id": 1,
       "name": "算法",
       "slug": "algorithms"
     },
     "tags": [
       {
-        "id": 201,
+        "id": 1,
         "name": "算法",
-        "slug": "tag-2-0-lmam"
+        "slug": "tag-lmam"
       }
     ],
     "published_at": "2024-07-17",
@@ -84,23 +84,23 @@
     "id": 4,
     "title": "算法----滑动窗口",
     "slug": "algorithms-25",
-    "summary": "算法----滑动窗口",
+    "summary": "滑动窗口是一种常用的技术，主要用于处理连续数据序列（如数组、字符串或时间序列数据），通过动态调整一个固定大小的“窗口”来高效地解决问题。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/algorithms/25_%E7%AE%97%E6%B3%95----%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 4,
+    "category_id": 1,
     "category": {
-      "id": 4,
+      "id": 1,
       "name": "算法",
       "slug": "algorithms"
     },
     "tags": [
       {
-        "id": 301,
+        "id": 1,
         "name": "算法",
-        "slug": "tag-3-0-lmam"
+        "slug": "tag-lmam"
       }
     ],
     "published_at": "2025-08-15",
@@ -111,23 +111,23 @@
     "id": 5,
     "title": "算法----贪心",
     "slug": "algorithms-28",
-    "summary": "算法----贪心",
+    "summary": "贪心算法是一种在每一步决策中都选择当前状态下最优解（即局部最优解）的算法策略，目的是通过一系列局部最优选择来达到全局最优解。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/algorithms/28_%E7%AE%97%E6%B3%95----%E8%B4%AA%E5%BF%83/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 5,
+    "category_id": 1,
     "category": {
-      "id": 5,
+      "id": 1,
       "name": "算法",
       "slug": "algorithms"
     },
     "tags": [
       {
-        "id": 401,
+        "id": 1,
         "name": "算法",
-        "slug": "tag-4-0-lmam"
+        "slug": "tag-lmam"
       }
     ],
     "published_at": "2025-08-16",
@@ -138,21 +138,21 @@
     "id": 6,
     "title": "C语言学习----变量和常量",
     "slug": "c-language-12-c",
-    "summary": "C语言学习----变量和常量",
+    "summary": "例如 1，2，3，4，这些不会改变的量叫常量。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/12_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E5%8F%98%E9%87%8F%E5%92%8C%E5%B8%B8%E9%87%8F/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 6,
+    "category_id": 2,
     "category": {
-      "id": 6,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 501,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -165,21 +165,21 @@
     "id": 7,
     "title": "C语言学习----数据类型",
     "slug": "c-language-13-c",
-    "summary": "C语言学习----数据类型",
+    "summary": "整型是32位，8位1字节，所以整型占4个字节.",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/13_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 7,
+    "category_id": 2,
     "category": {
-      "id": 7,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 601,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -192,21 +192,21 @@
     "id": 8,
     "title": "C语言学习----基本语法",
     "slug": "c-language-14-c",
-    "summary": "C语言学习----基本语法",
+    "summary": "在每一个文件的开头，都会导入头文件，头文件中包含了很多常用的函数，包括输入输出，比较大小等函数。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/14_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 8,
+    "category_id": 2,
     "category": {
-      "id": 8,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 701,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -219,21 +219,21 @@
     "id": 9,
     "title": "C语言学习----运算符",
     "slug": "c-language-15-c",
-    "summary": "C语言学习----运算符",
+    "summary": "a&&b，a和b有一个为false则为false",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/15_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E8%BF%90%E7%AE%97%E7%AC%A6/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 9,
+    "category_id": 2,
     "category": {
-      "id": 9,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 801,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -246,21 +246,21 @@
     "id": 10,
     "title": "C语言学习----语句结构",
     "slug": "c-language-16-c",
-    "summary": "C语言学习----语句结构",
+    "summary": "这就是典型的顺序结构，从第一句一直执行到最后一句。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/16_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E8%AF%AD%E5%8F%A5%E7%BB%93%E6%9E%84/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 10,
+    "category_id": 2,
     "category": {
-      "id": 10,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 901,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -273,21 +273,21 @@
     "id": 11,
     "title": "C语言学习----常用函数",
     "slug": "c-language-17-c",
-    "summary": "C语言学习----常用函数",
+    "summary": "注意变量的地址和变量不同，变量的地址用取址符&加变量名组成例如 &a；",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/17_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E5%B8%B8%E7%94%A8%E5%87%BD%E6%95%B0/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 11,
+    "category_id": 2,
     "category": {
-      "id": 11,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 1001,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -300,21 +300,21 @@
     "id": 12,
     "title": "C语言学习----数组",
     "slug": "c-language-18-c",
-    "summary": "C语言学习----数组",
+    "summary": "数组是一段连续的地址上存储的相同类型的数据的集合。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/18_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E6%95%B0%E7%BB%84/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 12,
+    "category_id": 2,
     "category": {
-      "id": 12,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 1101,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -327,21 +327,21 @@
     "id": 13,
     "title": "C语言学习----函数",
     "slug": "c-language-19-c",
-    "summary": "C语言学习----函数",
+    "summary": "函数就是把一段代码封装起来，重复使用而避免大量重复代码。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/19_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E5%87%BD%E6%95%B0/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 13,
+    "category_id": 2,
     "category": {
-      "id": 13,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 1201,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -354,21 +354,21 @@
     "id": 14,
     "title": "C语言学习----指针",
     "slug": "c-language-20-c",
-    "summary": "C语言学习----指针",
+    "summary": "指针就是地址。怎么获取变量的地址？取址符加变量名称，例如 &a。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/20_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E6%8C%87%E9%92%88/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 14,
+    "category_id": 2,
     "category": {
-      "id": 14,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 1301,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -381,21 +381,21 @@
     "id": 15,
     "title": "C语言学习----结构体",
     "slug": "c-language-21-c",
-    "summary": "C语言学习----结构体",
+    "summary": "我们以前学习的数组，只能存放相同类型的数据，那么是否有一种结构能存放不同的数据类型吗？",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/c-language/21_C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0----%E7%BB%93%E6%9E%84%E4%BD%93/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 15,
+    "category_id": 2,
     "category": {
-      "id": 15,
+      "id": 2,
       "name": "C 语言",
       "slug": "c-language"
     },
     "tags": [
       {
-        "id": 1401,
+        "id": 2,
         "name": "C 语言",
         "slug": "c"
       }
@@ -408,23 +408,23 @@
     "id": 16,
     "title": "数据结构----链表",
     "slug": "data-structures-04",
-    "summary": "数据结构----链表",
+    "summary": "链表是一种只能从头开始遍历到尾的一种数据结构，链表由一个个结点（node）组成",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/data-structures/04_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84----%E9%93%BE%E8%A1%A8/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 16,
+    "category_id": 3,
     "category": {
-      "id": 16,
+      "id": 3,
       "name": "数据结构",
       "slug": "data-structures"
     },
     "tags": [
       {
-        "id": 1501,
+        "id": 3,
         "name": "数据结构",
-        "slug": "tag-15-0-d7rmvj"
+        "slug": "tag-d7rmvj"
       }
     ],
     "published_at": "2024-07-17",
@@ -435,23 +435,23 @@
     "id": 17,
     "title": "数据结构----队列",
     "slug": "data-structures-07",
-    "summary": "数据结构----队列",
+    "summary": "队列是一种先进先出（FIFO）的一种数据结构。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/data-structures/07_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84----%E9%98%9F%E5%88%97/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 17,
+    "category_id": 3,
     "category": {
-      "id": 17,
+      "id": 3,
       "name": "数据结构",
       "slug": "data-structures"
     },
     "tags": [
       {
-        "id": 1601,
+        "id": 3,
         "name": "数据结构",
-        "slug": "tag-16-0-d7rmvj"
+        "slug": "tag-d7rmvj"
       }
     ],
     "published_at": "2024-07-19",
@@ -462,23 +462,23 @@
     "id": 18,
     "title": "数据结构----栈",
     "slug": "data-structures-08",
-    "summary": "数据结构----栈",
+    "summary": "栈与队列相反是先进后出的（FILO）的一种数据结构。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/data-structures/08_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84----%E6%A0%88/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 18,
+    "category_id": 3,
     "category": {
-      "id": 18,
+      "id": 3,
       "name": "数据结构",
       "slug": "data-structures"
     },
     "tags": [
       {
-        "id": 1701,
+        "id": 3,
         "name": "数据结构",
-        "slug": "tag-17-0-d7rmvj"
+        "slug": "tag-d7rmvj"
       }
     ],
     "published_at": "2024-07-19",
@@ -489,23 +489,23 @@
     "id": 19,
     "title": "分布式数据一致性：从工程实践到理论基石",
     "slug": "distributed-30",
-    "summary": "分布式数据一致性：从工程实践到理论基石",
+    "summary": "在日常开发中，我们经常会遇到这样一个场景：用户下单后，需要扣减库存并发送一条消息通知物流系统。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/distributed/30_%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E4%B8%80%E8%87%B4%E6%80%A7%EF%BC%9A%E4%BB%8E%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E5%88%B0%E7%90%86%E8%AE%BA%E5%9F%BA%E7%9F%B3/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 19,
+    "category_id": 4,
     "category": {
-      "id": 19,
+      "id": 4,
       "name": "分布式系统",
       "slug": "distributed"
     },
     "tags": [
       {
-        "id": 1801,
+        "id": 4,
         "name": "分布式系统",
-        "slug": "tag-18-0-1cui7xy"
+        "slug": "tag-1cui7xy"
       }
     ],
     "published_at": "2026-07-21",
@@ -513,26 +513,26 @@
     "updated_at": "2026-07-21"
   },
   {
-    "id": 21,
+    "id": 20,
     "title": "前端学习笔记-----第一天",
     "slug": "frontend-05",
-    "summary": "前端学习笔记-----第一天",
+    "summary": "结构：用于对网页元素的整理和分类（HTML）",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/frontend/05_%E5%89%8D%E7%AB%AF%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0-----%E7%AC%AC%E4%B8%80%E5%A4%A9/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 21,
+    "category_id": 5,
     "category": {
-      "id": 21,
+      "id": 5,
       "name": "前端",
       "slug": "frontend"
     },
     "tags": [
       {
-        "id": 2001,
+        "id": 5,
         "name": "前端",
-        "slug": "tag-20-0-eo8y"
+        "slug": "tag-eo8y"
       }
     ],
     "published_at": "2024-07-17",
@@ -540,26 +540,26 @@
     "updated_at": "2024-07-17"
   },
   {
-    "id": 22,
+    "id": 21,
     "title": "前端学习笔记----第二天（常用标签1）",
     "slug": "frontend-06-1",
-    "summary": "前端学习笔记----第二天（常用标签1）",
+    "summary": "当然我们不推荐使用这种用法，在CSS中将学习更先进的技术来实现。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/frontend/06_%E5%89%8D%E7%AB%AF%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0----%E7%AC%AC%E4%BA%8C%E5%A4%A9%EF%BC%88%E5%B8%B8%E7%94%A8%E6%A0%87%E7%AD%BE1%EF%BC%89/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 22,
+    "category_id": 5,
     "category": {
-      "id": 22,
+      "id": 5,
       "name": "前端",
       "slug": "frontend"
     },
     "tags": [
       {
-        "id": 2101,
+        "id": 5,
         "name": "前端",
-        "slug": "tag-21-0-eo8y"
+        "slug": "tag-eo8y"
       }
     ],
     "published_at": "2024-07-19",
@@ -567,24 +567,24 @@
     "updated_at": "2024-07-19"
   },
   {
-    "id": 23,
+    "id": 22,
     "title": "leetcode----第一题",
     "slug": "leetcode-09-leetcode",
-    "summary": "leetcode----第一题",
+    "summary": "由题意：我们要找到两个下标使nums[i]+nums[j]==target；而且答案具有唯一性最简单的方法就是遍历数组（两层for循环找到两个下标i，j）；",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/leetcode/09_leetcode----%E7%AC%AC%E4%B8%80%E9%A2%98/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 23,
+    "category_id": 6,
     "category": {
-      "id": 23,
+      "id": 6,
       "name": "LeetCode",
       "slug": "leetcode"
     },
     "tags": [
       {
-        "id": 2201,
+        "id": 6,
         "name": "LeetCode",
         "slug": "leetcode"
       }
@@ -594,24 +594,24 @@
     "updated_at": "2024-07-29"
   },
   {
-    "id": 24,
+    "id": 23,
     "title": "leetcode----第二题",
     "slug": "leetcode-10-leetcode",
-    "summary": "leetcode----第二题",
+    "summary": "题目要求我们返回一个链表，并且给了我们两个链表，所以我们要写一个链表来存储每一位的数字，首先，我们遍历两条链表，将他们的对应的位数的数字相加，如果相加的结果大于9，则对10取余，剩下的就是当前位置的值…",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/leetcode/10_leetcode----%E7%AC%AC%E4%BA%8C%E9%A2%98/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 24,
+    "category_id": 6,
     "category": {
-      "id": 24,
+      "id": 6,
       "name": "LeetCode",
       "slug": "leetcode"
     },
     "tags": [
       {
-        "id": 2301,
+        "id": 6,
         "name": "LeetCode",
         "slug": "leetcode"
       }
@@ -621,24 +621,24 @@
     "updated_at": "2025-08-16"
   },
   {
-    "id": 25,
+    "id": 24,
     "title": "leetcode----第三题",
     "slug": "leetcode-11-leetcode",
-    "summary": "leetcode----第三题",
+    "summary": "首先，由题意，我们找的是子串，那么什么是子串？",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/leetcode/11_leetcode----%E7%AC%AC%E4%B8%89%E9%A2%98/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 25,
+    "category_id": 6,
     "category": {
-      "id": 25,
+      "id": 6,
       "name": "LeetCode",
       "slug": "leetcode"
     },
     "tags": [
       {
-        "id": 2401,
+        "id": 6,
         "name": "LeetCode",
         "slug": "leetcode"
       }
@@ -648,24 +648,24 @@
     "updated_at": "2024-07-29"
   },
   {
-    "id": 26,
+    "id": 25,
     "title": "leetcode1456. 定长子串中元音的最大数目",
     "slug": "leetcode-24-leetcode1456",
-    "summary": "leetcode1456. 定长子串中元音的最大数目",
+    "summary": "这是一道典型的滑动窗口,虽然简单,但是任然有有很多可以注意的细节,",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/leetcode/24_leetcode1456.%20%E5%AE%9A%E9%95%BF%E5%AD%90%E4%B8%B2%E4%B8%AD%E5%85%83%E9%9F%B3%E7%9A%84%E6%9C%80%E5%A4%A7%E6%95%B0%E7%9B%AE/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 26,
+    "category_id": 6,
     "category": {
-      "id": 26,
+      "id": 6,
       "name": "LeetCode",
       "slug": "leetcode"
     },
     "tags": [
       {
-        "id": 2501,
+        "id": 6,
         "name": "LeetCode",
         "slug": "leetcode"
       }
@@ -675,24 +675,24 @@
     "updated_at": "2025-08-14"
   },
   {
-    "id": 27,
+    "id": 26,
     "title": "leetcode 643. 子数组最大平均数 I",
     "slug": "leetcode-26-leetcode-643-i",
-    "summary": "leetcode 643. 子数组最大平均数 I",
+    "summary": "已知条件为n个元素大小的数组,和一个整数k",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/leetcode/26_leetcode%20643.%20%E5%AD%90%E6%95%B0%E7%BB%84%E6%9C%80%E5%A4%A7%E5%B9%B3%E5%9D%87%E6%95%B0%20I/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 27,
+    "category_id": 6,
     "category": {
-      "id": 27,
+      "id": 6,
       "name": "LeetCode",
       "slug": "leetcode"
     },
     "tags": [
       {
-        "id": 2601,
+        "id": 6,
         "name": "LeetCode",
         "slug": "leetcode"
       }
@@ -702,24 +702,24 @@
     "updated_at": "2025-08-15"
   },
   {
-    "id": 28,
+    "id": 27,
     "title": "1323. 6 和 9 组成的最大数字",
     "slug": "leetcode-29-1323-6-9",
-    "summary": "1323. 6 和 9 组成的最大数字",
+    "summary": "这是一道简单题,我们思考后就会发现只需要将 最高位的6变为9就是最大的数了,这是典型的 贪心算法",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/leetcode/29_1323.%206%20%E5%92%8C%209%20%E7%BB%84%E6%88%90%E7%9A%84%E6%9C%80%E5%A4%A7%E6%95%B0%E5%AD%97/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 28,
+    "category_id": 6,
     "category": {
-      "id": 28,
+      "id": 6,
       "name": "LeetCode",
       "slug": "leetcode"
     },
     "tags": [
       {
-        "id": 2701,
+        "id": 6,
         "name": "LeetCode",
         "slug": "leetcode"
       }
@@ -729,24 +729,51 @@
     "updated_at": "2025-08-16"
   },
   {
-    "id": 29,
+    "id": 28,
     "title": "rust输入与输出",
     "slug": "rust-22-rust",
-    "summary": "rust输入与输出",
+    "summary": "{:?} : Debug 格式，用于调试输出",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/rust/22_rust%E8%BE%93%E5%85%A5%E4%B8%8E%E8%BE%93%E5%87%BA/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 29,
+    "category_id": 7,
     "category": {
-      "id": 29,
+      "id": 7,
       "name": "Rust",
       "slug": "rust"
     },
     "tags": [
       {
-        "id": 2801,
+        "id": 7,
+        "name": "Rust",
+        "slug": "rust"
+      }
+    ],
+    "published_at": "2025-08-01",
+    "created_at": "2025-08-01",
+    "updated_at": "2025-08-01"
+  },
+  {
+    "id": 29,
+    "title": "rust的变量",
+    "slug": "rust-23-rust",
+    "summary": "如果你需要修改变量的值那么你需要在变量前面加 mut 关键字",
+    "cover_url": "",
+    "content": "",
+    "content_path": "/posts/rust/23_rust%E7%9A%84%E5%8F%98%E9%87%8F/index.md",
+    "status": "published",
+    "featured": false,
+    "category_id": 7,
+    "category": {
+      "id": 7,
+      "name": "Rust",
+      "slug": "rust"
+    },
+    "tags": [
+      {
+        "id": 7,
         "name": "Rust",
         "slug": "rust"
       }
@@ -757,50 +784,23 @@
   },
   {
     "id": 30,
-    "title": "rust的变量",
-    "slug": "rust-23-rust",
-    "summary": "rust的变量",
-    "cover_url": "",
-    "content": "",
-    "content_path": "/posts/rust/23_rust%E7%9A%84%E5%8F%98%E9%87%8F/index.md",
-    "status": "published",
-    "featured": false,
-    "category_id": 30,
-    "category": {
-      "id": 30,
-      "name": "Rust",
-      "slug": "rust"
-    },
-    "tags": [
-      {
-        "id": 2901,
-        "name": "Rust",
-        "slug": "rust"
-      }
-    ],
-    "published_at": "2025-08-01",
-    "created_at": "2025-08-01",
-    "updated_at": "2025-08-01"
-  },
-  {
-    "id": 31,
     "title": "Rust 语法基础教程",
     "slug": "rust-27-rust",
-    "summary": "Rust 语法基础教程",
+    "summary": "Rust 是一门系统编程语言，以内存安全、零成本抽象和并发安全著称。",
     "cover_url": "",
     "content": "",
     "content_path": "/posts/rust/27_Rust%20%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/index.md",
     "status": "published",
     "featured": false,
-    "category_id": 31,
+    "category_id": 7,
     "category": {
-      "id": 31,
+      "id": 7,
       "name": "Rust",
       "slug": "rust"
     },
     "tags": [
       {
-        "id": 3001,
+        "id": 7,
         "name": "Rust",
         "slug": "rust"
       }

@@ -1,0 +1,44 @@
+.resume-title, .contact-line, .award { display: flex; align-items: center; gap: 22px; }
+.resume-title { flex-wrap: wrap; }
+.resume-title .action { margin-left: auto; }
+.portrait { border-radius: 50%; object-fit: cover; }
+.resume p, .resume dd { color: var(--body); }
+.contact-line { flex-wrap: wrap; gap: 8px 22px; font-size: 15px; margin: 18px 0; }
+.resume a:not(.award) { color: var(--accent); }
+.resume a:not(.award):hover { text-decoration: underline; text-underline-offset: 4px; }
+.resume section { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 26px; }
+.resume h2 { font-size: 22px; margin-bottom: 20px; }
+.resume h3 { font-size: 17px; margin-bottom: 5px; }
+.experience, .resume dl > div { display: grid; grid-template-columns: 132px 1fr; gap: 14px; }
+.experience + .experience { margin-top: 22px; }
+.experience > span { font: 15px/1.6 var(--mono); color: var(--muted); }
+.resume dt { font-weight: 600; }
+.resume dl > div { padding-block: 7px; }
+.resume .upstream > div { grid-template-columns: 192px 1fr; }
+.award { margin: 20px 0; }
+.award img { object-fit: cover; border-radius: 5px; }
+.award p { color: var(--muted); font-size: 14px; }
+.award svg { margin-left: auto; }
+@media(max-width: 670px) {
+  .experience, .resume dl > div, .resume .upstream > div { display: block; }
+  .resume-title .action { margin: 0; }
+  .resume-title { gap: 14px; }
+  .portrait { width: 54px; height: 54px; }
+  .award { gap: 12px; }
+  .experience h3, .resume dd { margin-top: 4px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 15mm; }
+  html:has(.resume) { color-scheme: light; --ink: #101820; --accent: #174353; --page: white; --body: #233441; --muted: #465563; --line: #c2c9cc; font-size: 10pt; }
+  .site:has(.resume) { display: block; min-height: 0; }
+  .resume.wrap { padding: 0; width: 100%; line-height: 1.45; }
+  .resume .contact-line, .resume .award p { font-size: 10pt; }
+  .site:has(.resume) :is(.bar, .bottom, .action, .skip, svg, .portrait, .award img) { display: none; }
+  .resume h2 { font-size: 12pt; margin-block: 0 5px; break-after: avoid; }
+  .resume h3 { margin: 0; }
+  .resume h3, .experience > span { font-size: 10pt; }
+  .resume section { padding-top: 7px; margin-top: 10px; }
+  .resume dl > div, .resume .upstream > div, .experience { display: grid; grid-template-columns: 160px 1fr; }
+  .resume dl > div, .experience, .award { break-inside: avoid; padding-block: 1px; }
+  .experience + .experience, .award, .contact-line { margin-block: 5px; }
+}

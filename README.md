@@ -1,44 +1,27 @@
-# a-rookie Personal Blog
+# arookieofc
 
-个人主页 + 作品集 + 静态博客页面。首页定位围绕 `arookieofc`：全栈工程、AI Agent、Java Spring、Rust、TypeScript、C++。
+[个人主页](https://arookieofc.site/) · [项目](https://arookieofc.site/projects) · [文章](https://arookieofc.site/blog) · [简历](https://arookieofc.site/resume)
 
-[![star · owner/admin](https://img.shields.io/github/stars/arookieofc?affiliations=OWNER&label=star%20%C2%B7%20owner%2Fadmin&color=fe7d37)](https://github.com/arookieofc)
-[![star · collaborator](https://img.shields.io/github/stars/arookieofc?affiliations=COLLABORATOR&label=star%20%C2%B7%20collaborator&color=a371f7)](https://github.com/arookieofc)
-[![followers](https://img.shields.io/github/followers/arookieofc?style=flat&label=followers)](https://github.com/arookieofc)
-
-## 技术栈
-
-- 前端：React + TypeScript + Vite
+个人站使用 React、TypeScript 和 Vite，在 GitHub Pages 上静态部署。
 
 ## 本地开发
 
-```powershell
+使用 Node.js 24 和 npm，在仓库根目录运行以下命令。
+
+```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-访问：http://localhost:5173
+打开 [localhost:5173](http://localhost:5173)。在 `frontend` 目录下运行 `npm run lint` 和 `npm run build`，再用 `npm run preview` 检查构建结果。
 
-## 前端部署
+## 维护内容
 
-```powershell
-cd frontend
-npm run build
-```
+- 在 [siteContent.ts](frontend/src/siteContent.ts) 维护个人信息、简历和项目列表。带有 `artwork` 的项目会显示在首页。
+- 在 [projectCases.ts](frontend/src/projectCases.ts) 维护项目详情和架构图。项目名用于生成详情页地址，修改时请保留旧地址的兼容性。
+- 文章、配图和分类放在 [public/posts](frontend/public/posts)。[写作说明](frontend/README.md) 包含文章格式和预览方式。
 
-将 `frontend/dist` 作为静态站点部署即可，例如 Nginx、Vercel、Netlify、GitHub Pages 或任意静态文件服务。
+## 部署
 
-当前 GitHub Pages 使用自定义域名 `arookieofc.site`，Vite `base` 保持 `/`。
-
-## 已实现
-
-- 个人主页
-- 在线简历
-- 项目作品集与项目详情
-- 静态文章列表与文章详情路由
-- GitHub 身份入口：https://github.com/arookieofc
-
-## 说明
-
-当前只部署前端，不需要启动 `backend`。站点内容来自 `frontend/src/siteContent.ts` 的静态数据。
+推送到 `main` 或手动触发 [Pages 工作流](.github/workflows/deploy-pages.yml) 后，GitHub Actions 安装依赖、检查代码、构建并部署 `frontend/dist`。自定义域名为 `arookieofc.site`，Vite 的 `base` 为 `/`。工作流复制入口到 `404.html`，供直接访问文章、项目等地址时加载客户端路由。

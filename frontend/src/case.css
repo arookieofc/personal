@@ -1,0 +1,29 @@
+.project-lead, .actions, .diagram li > div, .diagram small, .diagram span, .case summary { display: flex; align-items: center; }
+.project-lead { margin: 28px 0 20px; justify-content: space-between; gap: 20px; }
+.project-lead img { image-rendering: pixelated; }
+.project-lead .languages { font: 14px/1.65 var(--mono); color: var(--muted); margin-top: 13px; }
+.case section { margin: 40px 0; }
+.case section h2 { margin-bottom: 15px; font-size: 22px; }
+.case p { color: var(--body); margin-top: 10px; line-height: 1.85; }
+.actions { gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.actions .copy-text { background: var(--raised); padding-left: 14px; border-radius: 8px; max-width: 100%; }
+.actions code { user-select: all; font: 14px var(--mono); color: var(--accent); }
+.case ul, .flow { padding: 0 0 0 22px; color: var(--body); line-height: 1.9; margin-block: 16px 20px; }
+.case li::marker { color: var(--accent); font-family: var(--mono); }
+.diagram { padding: 0; list-style: none; }
+.diagram li > div { background: var(--surface); border: 1px solid var(--line); padding: 16px; border-radius: 10px; gap: 12px; }
+.diagram strong { min-width: 130px; font-weight: 600; font-size: 15px; }
+.diagram span { flex-wrap: wrap; gap: 6px; min-width: 0; }
+.diagram code { padding: 3px 8px; color: var(--body); background: var(--raised); border-radius: 6px; font-size: 14px; }
+.diagram small { color: var(--muted); gap: 12px; margin-left: 26px; min-height: 42px; }
+.diagram small svg { color: var(--accent); }
+.case details { border-top: 1px solid var(--line); }
+.case details:last-child { border-bottom: 1px solid var(--line); }
+.case summary { padding: 16px 0; font-size: 18px; justify-content: space-between; font-weight: 600; }
+.case summary::-webkit-details-marker { display: none; }
+.case details[open] summary svg { transform: rotate(180deg); }
+@media(max-width: 620px) {
+  .diagram li > div { flex-direction: column; align-items: start; }
+  .project-lead img { width: 72px; height: auto; }
+  .actions code { font-size: 12px; }
+}

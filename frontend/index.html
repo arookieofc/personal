@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%2309090b"/><text x="50%" y="56%" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="white">AR</text></svg>' />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="arookieofc 的个人主页，收录跨平台命令行工具、AI Agent、后端项目和技术笔记。" />
     <title>arookieofc</title>
+    <script>
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

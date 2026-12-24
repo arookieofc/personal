@@ -1,0 +1,103 @@
+.developer-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5.1;
+  perspective: 1300px;
+  container-type: inline-size;
+  text-align: left;
+  color: #24201b;
+  animation: arrive .85s cubic-bezier(.2,.76,.2,1) both;
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translate(12%, 4%) rotate(8deg); }
+}
+.card-tilt, .card-rotate, .card-face {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 4.4cqw;
+  transform-style: preserve-3d;
+}
+.card-tilt {
+  transform: rotateZ(3.5deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .35s ease-out;
+  box-shadow: 0 1px 0 #fff inset, 0 3px 3px #452c2012, 0 12px 20px -8px #442b1e30, 3px 30px 40px -13px #35261b26;
+}
+.card-rotate { transition: transform .72s cubic-bezier(.2,.7,.27,1); }
+.developer-card[aria-pressed=true] .card-rotate { transform: rotateY(180deg); }
+.card-face {
+  --grid: #886b3c13;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background-color: #f8f4ea;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 5cqw 5cqw;
+  border: 1px solid #bcb3a6;
+  padding: 0 5cqw;
+  color: #221f1c;
+  font: 600 2.65cqw/1.2 var(--mono);
+  box-shadow: 0 0 0 1px #fff8 inset;
+}
+.card-face::before {
+  content: '';
+  position: absolute;
+  inset: 2cqw;
+  border: 1px solid var(--card-rule, #49382342);
+  border-radius: 2.6cqw;
+  pointer-events: none;
+}
+.card-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 23%, #ffffff3b 46%, transparent 65%) var(--shine, 10%) center / 260% 100%;
+  pointer-events: none;
+}
+.card-top, .card-top > span, .card-credit, .flip-hint { display: flex; align-items: center; }
+.card-top, .card-credit { justify-content: space-between; }
+.card-top { height: 13.3cqw; letter-spacing: .115em; text-transform: uppercase; }
+.card-top svg { color: #e55524; margin-right: 1.3cqw; width: 4.3cqw; height: auto; stroke-width: 2.6; }
+.card-photo { display: block; position: relative; padding: 1cqw; border: 1px solid #47331d45; }
+.card-photo img { width: 100%; height: auto; filter: sepia(.12); }
+.card-photo i { position: absolute; width: 5cqw; height: 5cqw; border: solid #f0602b; }
+.card-photo i:first-of-type { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.card-photo i:last-of-type { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.card-credit { height: 21.5cqw; }
+.signature { display: block; font: 400 8.6cqw/1.2 var(--display); letter-spacing: -.055em; }
+.card-role { display: block; font-size: 2.35cqw; color: #605446; letter-spacing: .12em; margin-top: 1.8cqw; }
+.barcode {
+  width: 24cqw;
+  height: 9cqw;
+  margin-top: 4cqw;
+  background: repeating-linear-gradient(90deg,#312a23 0 1px,transparent 1px 3px,#312a23 3px 6px,transparent 6px 7px,#312a23 7px 9px,transparent 9px 12px,#312a23 12px 13px,transparent 13px 15px,#312a23 15px 19px,transparent 19px 21px);
+}
+.card-back {
+  --grid: #ffcf8208;
+  --card-rule: #f8efe73d;
+  transform: rotateY(180deg);
+  color: #f5e9d8;
+  background-color: #24221f;
+  border-color: #25231d;
+  box-shadow: none;
+}
+.mini-shell { display: flex; justify-content: center; height: 90cqw; flex-direction: column; border-block: 1px solid var(--card-rule); font: 4cqw/1.6 var(--mono); }
+.mini-shell b, .mini-shell span:first-child, .mini-shell span:nth-child(odd) { color: #ff9166; }
+.mini-shell span:nth-child(even) { margin-bottom: 5cqw; }
+.mini-shell i { display: inline-block; width: .52em; height: 1em; vertical-align: -.1em; background: currentColor; }
+.card-back img { width: 12cqw; height: auto; image-rendering: pixelated; }
+.flip-hint {
+  position: absolute;
+  top: calc(100% + 25px);
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.developer-card:is(:hover, :focus-visible) .flip-hint { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .card-tilt { transform: rotateZ(3.5deg); }
+}

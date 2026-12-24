@@ -34,14 +34,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync GitHub contribution data
-        run: npm run sync:github
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate posts manifest
-        run: npm run posts:manifest
-
       - name: Lint
         run: npm run lint
 
