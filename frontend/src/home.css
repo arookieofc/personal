@@ -81,7 +81,7 @@
 }
 .home-body { width: var(--measure); }
 .home-section { padding-block: clamp(58px, 7vw, 110px); border-top: 1px solid var(--line); }
-.profile-section { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; }
+.profile-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9%; align-items: center; }
 .profile-section h2, .contact h2 { font: 400 clamp(52px, 5.5vw, 86px)/1.15 var(--display); letter-spacing: -.05em; }
 .profile-section p { color: var(--body); font-size: 17px; line-height: 1.9; margin-top: 20px; }
 .profile-section p a { color: var(--accent); }
@@ -117,21 +117,21 @@
 .home-section.contact { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 98px); }
 .contact a { gap: 14px; font-size: clamp(18px, 1.45vw, 22px); }
 .home .bottom { width: var(--measure); }
-.metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
 .metrics a { display: grid; gap: 6px; align-content: start; padding: 26px 22px 26px 0; border-bottom: 1px solid var(--line); }
 .metrics a + a { padding-left: 22px; border-left: 1px solid var(--line); }
 .metrics strong { font: 400 clamp(34px, 3.4vw, 52px)/1.1 var(--mono); letter-spacing: -.03em; }
 .metrics a:hover strong { color: var(--accent); }
 .metrics span { font-size: 15px; font-weight: 550; }
 .metrics small { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.recognition-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 34px; }
-.recognition-cards a, .recognition-quote { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line); padding: 18px; background: var(--page); }
-.recognition-cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--line); background: #fff; }
+.recognition-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 34px; }
+.recognition-cards a, .recognition-quote { display: grid; gap: 8px; align-content: start; min-width: 0; border: 1px solid var(--line); padding: 18px; background: var(--page); }
+.recognition-cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; object-position: top; border: 1px solid var(--line); background: #fff; }
 .recognition-cards a:hover { border-color: var(--accent); }
 .recognition-cards strong { font-size: 16px; font-weight: 550; }
 .recognition-cards span { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.recognition-quote p { color: var(--body); font-size: 16px; line-height: 1.9; aspect-ratio: 4 / 3; display: grid; align-content: center; }
-.recognition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; }
+.recognition-quote p { color: var(--body); font-size: 16px; line-height: 1.9; aspect-ratio: 4 / 3; display: grid; align-content: center; min-width: 0; overflow-wrap: anywhere; }
+.recognition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9%; }
 .recognition-grid h3 { display: flex; gap: 18px; align-items: center; font-size: 21px; padding-block: 18px; border-bottom: 1px solid var(--ink); }
 .recognition-grid h3 span { margin-left: auto; color: var(--muted); font: 12px var(--mono); letter-spacing: .13em; }
 .recognition-grid ul { list-style: none; }
@@ -152,7 +152,7 @@
   .hero-links a { font-size: 15px; }
   .hero-links .github { padding-inline: 17px; }
   .profile-section { grid-template-columns: 1fr; gap: 26px; }
-  .metrics { grid-template-columns: 1fr 1fr; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metrics a:nth-child(3) { padding-left: 0; border-left: none; }
   .recognition-grid { grid-template-columns: 1fr; gap: 26px; }
   .recognition-cards { grid-template-columns: 1fr; }
