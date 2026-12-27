@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import DeveloperCard from './DeveloperCard'
-import { CONTACT_EMAIL, featured, GITHUB_URL, projectSlug, projectTitle, upstream } from './siteContent'
+import { awards, CONTACT_EMAIL, experience, featured, GITHUB_URL, metrics, projectSlug, projectTitle, recognition, upstream } from './siteContent'
 import { CopyText, PageTitle, SectionHeading } from './ui'
 import { LoadingPosts, PostList } from './PostList'
 import { usePosts } from './posts'
@@ -30,9 +30,9 @@ function Intro() {
       <CircuitFrame />
       <div className="hero-grid">
         <div className="hero-content">
-          <div className="eyebrow">开源开发者 <span>/</span> unixwin 共同维护者</div>
+          <div className="eyebrow">Systems &amp; AI Infrastructure <span>/</span> unixwin 共同维护者</div>
           <h1>arookieofc<span aria-hidden="true">.</span></h1>
-          <p>我用 Rust 写跨平台命令行工具，<br />也在做自己的 AI Agent 工作台。</p>
+          <p>专注 Windows 底层 POSIX 生态、IDE 核心贡献<br />与本地优先的 AI Agent 工具链。</p>
           <div className="hero-links">
             <a className="github" href={GITHUB_URL} target="_blank" rel="noreferrer">
               <svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true">
@@ -73,6 +73,43 @@ function Profile() {
   )
 }
 
+function Metrics() {
+  return (
+    <section className="home-section metrics-section" aria-label="关键数据">
+      <div className="metrics">
+        {metrics.map(metric => (
+          <a key={metric.value} href={metric.href} target="_blank" rel="noreferrer">
+            <strong>{metric.value}</strong>
+            <span>{metric.label}</span>
+            <small>{metric.note}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Recognition() {
+  return (
+    <section className="home-section recognition-section" id="recognition">
+      <SectionHeading title="认可与履历" label="完整简历" to="/resume" />
+      <div className="recognition-grid">
+        <div>
+          <h3>开源认可<span>RECOGNITION</span></h3>
+          <ul>{recognition.map(item => <li key={item}>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>工程履历<span>EXPERIENCE</span></h3>
+          <ul>
+            {experience.map(item => <li key={item.title}><strong>{item.title}</strong> — {item.text}</li>)}
+            <li>{awards.join(' · ')}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   const { posts, failed } = usePosts()
   return (
@@ -80,6 +117,7 @@ export default function Home() {
       <PageTitle />
       <Intro />
       <div className="wrap home-body">
+        <Metrics />
         <Profile />
         <section className="home-section" id="projects">
           <SectionHeading title="精选项目" label="全部项目" to="/projects" />
@@ -97,6 +135,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <Recognition />
         <section className="home-section" id="writing" aria-busy={!posts && !failed}>
           <SectionHeading title="最近文章" label="全部文章" to="/blog" />
           {posts ? <PostList items={posts.slice(0, 4)} /> : <LoadingPosts failed={failed} />}

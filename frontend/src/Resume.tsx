@@ -1,6 +1,6 @@
 import { ArrowUpRight, Printer } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { CONTACT_EMAIL, GITHUB_URL, awardCertificates, organizations, projects, projectSlug, projectTitle, resumeSkillGroups, timeline, upstream } from './siteContent'
+import { CONTACT_EMAIL, GITHUB_URL, awardCertificates, awards, experience, organizations, projects, projectSlug, projectTitle, recognition, resumeSkillGroups, timeline, upstream } from './siteContent'
 import { publicPath } from './posts'
 import { PageTitle } from './ui'
 import './resume.css'
@@ -30,6 +30,14 @@ export default function Resume() {
             <div><h3>{item.title}</h3><p>{item.text}</p></div>
           </div>
         ))}
+      </section>
+      <section id="recognition">
+        <h2>认可与履历</h2>
+        <dl>
+          {recognition.map(item => <div key={item}><dt>开源认可</dt><dd>{item}</dd></div>)}
+          {experience.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+          <div><dt>竞赛获奖</dt><dd>{awards.join(' · ')}</dd></div>
+        </dl>
       </section>
       <section id="stack">
         <h2>技术栈</h2>
