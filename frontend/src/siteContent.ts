@@ -39,18 +39,60 @@ export const timeline = [
 ]
 
 export const upstream = [
-  ['l0ng-ai/openidea', '版本控制、终端与 Agent'],
-  ['uutils/coreutils', 'Windows 目录符号链接'],
-  ['microsoft/coreutils', '命令兼容与安装脚本'],
-  ['nushell/reedline', '补全菜单的描述位置'],
+  ['l0ng-ai/openidea', '核心贡献者 · 202 个 PR 已合入（17.3K★）'],
+  ['microsoft/coreutils', '3 个 PR 已合入 · 命令兼容与安装脚本'],
+  ['uutils/coreutils', '1 个 PR 已合入 · Windows 目录符号链接'],
+  ['nushell/reedline', '1 个 PR 已合入 · 补全菜单的描述位置'],
+  ['stablyai/orca', '1 个 PR 已合入 · Agent 工作台上游'],
 ]
+
+// 核实版指标（2026-12-27，GitHub / npm 公开数据）
+export const metrics = [
+  {
+    value: '300K+',
+    label: 'Niubash 载荷分发量',
+    note: '经 dsh-ops 随包分发，npm 下载口径，2026 年 11 月以来；Niubash 为其 Windows 默认 Bash 运行时',
+    href: 'https://github.com/T-Auto/dsh-ops',
+  },
+  {
+    value: '202',
+    label: 'openidea 已合入 PR',
+    note: 'l0ng-ai/openidea（17.3K★）非作者贡献者中居首',
+    href: 'https://github.com/l0ng-ai/openidea/pulls?q=is%3Apr+author%3Aarookieofc-dev+is%3Amerged',
+  },
+  {
+    value: '83/83',
+    label: 'GNU Bash 测试套件',
+    note: 'rubash 对齐 Bash 5.3.20，全部套件通过',
+    href: 'https://github.com/unixwin/rubash',
+  },
+  {
+    value: '16 MB',
+    label: 'Niubash 安装体积',
+    note: '对比 Git Bash 约 440 MB（项目实测）',
+    href: 'https://github.com/unixwin/niubash',
+  },
+]
+
+export const recognition = [
+  'OpenAI Codex for Open Source — 入选维护者，6 个月 ChatGPT Pro（2026，openidea 贡献）',
+  'Qoder Developer Pass (Ultra) — Open Source Pass（2026，openidea 贡献）',
+  '小米 MiMo Orbit — 入选计划成员（2026）',
+]
+
+export const experience = [
+  { title: '百度智能云（百智智慧）', text: '软件工程实习 · Agent 开发' },
+  { title: '苏州汇川技术', text: '软件工程实习' },
+]
+
+export const awards = ['挑战杯获奖', '机器人国赛一等奖', '蓝桥杯优秀奖']
 
 export const projects: Project[] = [
   {
     id: 14,
     name: 'niubash',
     category: '终端工具',
-    description: '在 Windows 上运行 Bash 脚本，无需 WSL。',
+    description: '在 Windows 上原生运行 Bash 脚本，无需 WSL/MSYS。自 1.5 起为 dsh-ops 默认 Bash 载荷，2026 年 11 月以来分发 30 万+（npm 口径）。',
     url: '',
     repoUrl: 'https://github.com/unixwin/niubash',
     techStack: 'Rust, Shell, Bash, WinuxCmd, niu-git',
@@ -60,7 +102,7 @@ export const projects: Project[] = [
     id: 6,
     name: 'WinuxCmd',
     category: '终端工具',
-    description: '为 Windows 提供原生的 grep、sed 和 find。',
+    description: '为 Windows 提供原生的 grep、sed 和 find，命令行为以 GNU 原版为 oracle 做差分对齐。',
     url: '',
     repoUrl: 'https://github.com/unixwin/WinuxCmd',
     techStack: 'Rust, C++, Windows CLI, Terminal',
@@ -70,7 +112,7 @@ export const projects: Project[] = [
     id: 8,
     name: 'rubash',
     category: '终端工具',
-    description: '用 Rust 写的可嵌入式 Bash 5.3 兼容引擎。',
+    description: '用 Rust 写的可嵌入式 Bash 兼容引擎，对齐 Bash 5.3.20，通过 83/83 GNU Bash 测试套件。',
     url: 'https://crates.io/crates/rubash',
     repoUrl: 'https://github.com/unixwin/rubash',
     techStack: 'Rust, Shell, Bash, Parser, Executor, POSIX',
