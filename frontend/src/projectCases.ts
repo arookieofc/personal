@@ -99,6 +99,37 @@ export const projectCases = {
     details: ['词法分析、语法树、执行器和内建命令分成独立模块。', '运行上游 Bash 测试时隔离工作目录、HOME 和 TMPDIR，便于复现差异。', '使用回归样例覆盖变量展开、控制流、管道和作业控制。'],
     decisions: ['按语法和执行阶段拆分模块，方便定位兼容性问题。', '沿用 GNU Bash 的测试用例作为行为基准。'],
   },
+  Mio: {
+    focus: 'AI 编码 Agent 工作台（澪）',
+    challenge: '多个编码 Agent 并行改同一个仓库时，改动互相踩踏、过程不可见，最后只能对着一堆 diff 猜发生了什么。把全部编码交给 AI 是黑盒，这是我做 Mio 的原因。',
+    solution: '基于 stablyai/orca 二开：每个任务独立 Git worktree、终端与浏览器，Agent 并行运行，diff 上线前逐份审查。我的增量是性能/内存优化循环、移动端配套与发布工程。',
+    impact: '已发布 38 个 release（macOS / Windows / Linux），日常用来调度与审查多个 Agent 的并行任务，离开工位也能用移动端盯进度。',
+    diagrams: [
+      {
+        title: '技术架构图',
+        layers: [
+          { title: '任务层', items: ['独立 worktree', '任务终端', '任务浏览器', 'Review 闭环'] },
+          { title: 'Agent 层', items: ['Claude Code', 'Codex', 'Cursor CLI', '任意终端 Agent'] },
+          { title: '执行层', items: ['本机', 'SSH 远程主机', 'Remote Mio Server', '云端环境'] },
+          { title: '配套层', items: ['移动端 companion', '会话历史', '配置迁移', '自动更新发布'] },
+        ],
+        relations: ['任务隔离到 worktree', 'Agent 在终端中执行', 'diff 回到审查界面', '合并或丢弃由人决定'],
+      },
+    ],
+    dataFlow: ['创建任务并分配 worktree', 'Agent 并行执行', '实时看终端与改动', '逐份审查 diff', '提交、提 PR 或丢弃'],
+    highlights: ['审查优先，拒绝黑盒', '任务级 worktree 隔离', '基准驱动的性能/内存优化', '38 个 release'],
+    details: [
+      '结构化 Chat UI 与原始终端两种模式，同一会话可切换查看。',
+      '性能优化按批次推进：消除热路径上的同步文件系统调用与阻塞式 SQLite I/O，每批先对记录的基线验证再落地。',
+      '支持 SSH 远程目标与移动端配套，UI 在本地、执行在该在的机器上。',
+      '上游为 stablyai/orca（MIT），Mio 的定位是我的增量：优化、配套与发布节奏。',
+    ],
+    decisions: [
+      '以 task 而非 project 为单位组织 Agent，项目由各个 task 组成。',
+      '明说 fork 上游、只讲增量，作品集与仓库口径一致。',
+      '优化用自动化压测与基线数据驱动，不靠感觉调参。',
+    ],
+  },
   AIGateway: {
     focus: '多租户模型网关与用量结算',
     challenge: '流式请求结束后才能得知实际 Token 用量。请求开始前要执行限流和配额检查，中途失败时还要退回预扣额度。',

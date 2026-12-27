@@ -2,6 +2,7 @@ import type { Project } from './types'
 import terminal from './art/niubash.svg'
 import toolbox from './art/winuxcmd.svg'
 import chip from './art/rubash.svg'
+import workbench from './art/mio.svg'
 
 export const GITHUB_URL = 'https://github.com/arookieofc'
 export const CONTACT_EMAIL = 'arookieofc@gmail.com'
@@ -31,6 +32,7 @@ export const awardCertificates = [
 ]
 
 export const timeline = [
+  { date: '2026.12', title: 'Mio（澪）Agent 工作台', text: '基于 Orca 二开的任务级 Agent 工作台，性能/内存优化与移动端配套，已发布 38 个 release。' },
   { date: '2026.11', title: 'OpenIDEA 协作者', text: '参与版本控制、终端、Agent 和 Markdown 模块的开发，评审社区提交。' },
   { date: '2026.09', title: 'Niubash 上架 WinGet', text: '为 Windows 用户提供安装包，并接入 Windows Terminal。' },
   { date: '2026.06', title: '跨平台开源贡献', text: '为 uutils 和 Microsoft 的 coreutils 修复符号链接与 PowerShell 兼容问题。' },
@@ -132,6 +134,16 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/unixwin/rubash',
     techStack: 'Rust, Shell, Bash, Parser, Executor, POSIX',
     artwork: chip,
+  },
+  {
+    id: 15,
+    name: 'Mio',
+    category: 'AI Agent 工作台',
+    description: '运行、审查与协调 AI 编码 Agent 的桌面工作台（澪）：每个任务独立 worktree，diff 上线前逐份审查。基于 Orca 二开，已发布 38 个 release。',
+    url: 'https://github.com/arookieofc-ai/mio/releases',
+    repoUrl: 'https://github.com/arookieofc-ai/mio',
+    techStack: 'TypeScript, Electron, Node.js, Git Worktree, SSH, Performance',
+    artwork: workbench,
   },
   {
     id: 3,
