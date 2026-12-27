@@ -1,5 +1,6 @@
 import type { Element, Root } from 'hast'
 import ReactMarkdown from 'react-markdown'
+import rehypeHighlight from 'rehype-highlight'
 import rehypeKatex from 'rehype-katex'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
@@ -81,7 +82,7 @@ export function MarkdownContent({ value, basePath }: { value: string; basePath?:
     <div className="article-body">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeArchive, [rehypeSanitize, sanitizeSchema], rehypeKatex]}
+        rehypePlugins={[rehypeArchive, [rehypeSanitize, sanitizeSchema], rehypeKatex, rehypeHighlight]}
         components={{
           img: ({ src, alt }) => src && (
             <img
