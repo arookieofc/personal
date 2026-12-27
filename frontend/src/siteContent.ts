@@ -74,6 +74,21 @@ export const metrics = [
   },
 ]
 
+export const recognitionCards = [
+  {
+    title: 'OpenAI Codex for Open Source',
+    text: '入选维护者 · 6 个月 ChatGPT Pro（2026）',
+    imageUrl: '/recognition-codex-oss.png',
+    alt: 'OpenAI Codex for Open Source 入选邮件：You’re in，6 个月 ChatGPT Pro',
+  },
+  {
+    title: 'Qoder Developer Pass (Ultra)',
+    text: 'Open Source Pass · 致谢对 l0ng-ai/openidea 的贡献（2026）',
+    imageUrl: '/recognition-qoder-pass.png',
+    alt: 'Qoder Developer Pass 卡片：@arookieofc，Ultra，1 个月，20,000 Credits',
+  },
+]
+
 export const recognition = [
   'OpenAI Codex for Open Source — 入选维护者，6 个月 ChatGPT Pro（2026，openidea 贡献）',
   'Qoder Developer Pass (Ultra) — Open Source Pass（2026，openidea 贡献）',

@@ -1,10 +1,10 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import DeveloperCard from './DeveloperCard'
-import { awards, CONTACT_EMAIL, experience, featured, GITHUB_URL, metrics, projectSlug, projectTitle, recognition, upstream } from './siteContent'
+import { awards, CONTACT_EMAIL, experience, featured, GITHUB_URL, metrics, projectSlug, projectTitle, recognition, recognitionCards, upstream } from './siteContent'
 import { CopyText, PageTitle, SectionHeading } from './ui'
 import { LoadingPosts, PostList } from './PostList'
-import { usePosts } from './posts'
+import { publicPath, usePosts } from './posts'
 import './home.css'
 
 function CircuitFrame() {
@@ -93,6 +93,20 @@ function Recognition() {
   return (
     <section className="home-section recognition-section" id="recognition">
       <SectionHeading title="认可与履历" label="完整简历" to="/resume" />
+      <div className="recognition-cards">
+        {recognitionCards.map(card => (
+          <a key={card.title} href={publicPath(card.imageUrl)} target="_blank" rel="noreferrer">
+            <img src={publicPath(card.imageUrl)} loading="lazy" alt={card.alt} />
+            <strong>{card.title}</strong>
+            <span>{card.text}</span>
+          </a>
+        ))}
+        <div className="recognition-quote">
+          <p>「你展现出的 AI 驱动能力及实际创造成果，让我们印象深刻。恭喜你正式入选 Xiaomi MiMo Orbit-百万亿 Token 创造者激励计划！」</p>
+          <strong>Xiaomi MiMo Orbit</strong>
+          <span>入选计划成员（2026）· 入选邮件原文</span>
+        </div>
+      </div>
       <div className="recognition-grid">
         <div>
           <h3>开源认可<span>RECOGNITION</span></h3>
