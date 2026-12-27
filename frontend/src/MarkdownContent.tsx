@@ -1,7 +1,20 @@
 import type { Element, Root } from 'hast'
 import ReactMarkdown from 'react-markdown'
-import rehypeSanitize from 'rehype-sanitize'
+import rehypeKatex from 'rehype-katex'
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
+import 'katex/dist/katex.min.css'
+
+// remark-math marks math as code.math-inline / pre>code.math-display;
+// let those classes survive sanitizing so rehype-katex can find them.
+const sanitizeSchema = {
+  ...defaultSchema,
+  attributes: {
+    ...defaultSchema.attributes,
+    code: [...(defaultSchema.attributes?.code ?? []), ['className', 'math-inline', 'math-display', /^language-math$/]],
+  },
+}
 
 function stripArticleShell(value: string) {
   let body = value.replace(/^\uFEFF/, '')
@@ -67,8 +80,8 @@ export function MarkdownContent({ value, basePath }: { value: string; basePath?:
   return (
     <div className="article-body">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeArchive, rehypeSanitize]}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeArchive, [rehypeSanitize, sanitizeSchema], rehypeKatex]}
         components={{
           img: ({ src, alt }) => src && (
             <img
