@@ -5,6 +5,7 @@ const postsRoot = path.resolve('public/posts')
 const outputPath = path.join(postsRoot, 'posts-manifest.json')
 
 const categoryNames = {
+  agent: 'Agent 工程',
   algorithms: '算法',
   'c-language': 'C 语言',
   'data-structures': '数据结构',
