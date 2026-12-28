@@ -4,7 +4,7 @@ slug: software-factory-agent
 date: 2026-12-20
 status: published
 featured: true
-summary: 从传统软件工厂、三债和 Agent 持久化难题出发，解释长期记忆 Agent 与 Mio 如何组成可验证、可追溯的软件工厂，并用一次真实缓存泄漏走完从信号到验收。
+summary: 从三债、确定性检查和 back pressure 出发，解释 Agent 为什么难以持久化运行，长期记忆 Agent 与 Mio 各解决哪一层，并用一次真实缓存泄漏走完从信号到验收。
 tags:
   - Agent
   - 软件工厂
@@ -12,126 +12,181 @@ tags:
   - Mio
 ---
 
-“软件工厂”不是 AI 时代才发明的词。
+结论先行：**软件工厂的瓶颈不是生成，而是验证；核心资产不是 prompt，而是意图、检查和证据。**
 
-1968 年，通用电气的 R. W. Bemer 提出，要建立一个由计算机控制的软件生产环境：程序的构建、检查和使用都在这个环境里完成，环境里有标准化工具，也有生产率和质量的度量与控制。同一年，Douglas McIlroy 提出，软件组件应该像工业零件一样批量生产、系统复用。1969 年，日立成立 Software Works，成为第一家真正把软件组织称为“工厂”的公司。
+## 1. 传统工厂解决生产率，Agent 工厂解决可信度
 
-到了 2004 年，微软又把软件工厂重新定义为产品线工程：把领域特定语言、模式、框架和开发工具打包起来，针对某一类应用快速组装。
+1968 年，R. W. Bemer 提出由计算机控制的软件生产环境，强调标准化工具、生产率和质量度量；同年 Douglas McIlroy 提出批量生产软件组件。1969 年日立成立 Software Works。Michael Cusumano 对这段历史的概括是：工厂式方法强调“standardization of development methods and tools, systematic reuse of program components or designs”以及分工、项目管理和质量控制。[原文](https://core.ac.uk/download/4380004.pdf)
 
-传统软件工厂的核心是四件事：标准化、复用、分工、度量。它要解决的是软件危机：项目延期、超支、缺陷多，每个项目都像手工作坊一样从零开始，结果高度依赖个人能力。
-
-但软件和制造业有一个根本区别：制造业是设计完成之后复制产品，软件的编写本身就是设计。需求会变，产品要在使用中被发现。过度标准化会让系统僵硬，复用的抽象成本也可能超过收益。
-
-所以，传统软件工厂留下的问题是：软件里哪些部分可以工业化，哪些部分仍然需要判断？
+2004 年，微软把软件工厂改写为产品线工程：用 DSL、模式、框架和可配置工具生产某一类应用。[原文](https://learn.microsoft.com/en-us/archive/blogs/askburton/moving-to-software-factories-2)
 
 ![软件工厂的四次变形](./timeline.svg)
 
-Agent 时代，这个问题变得更尖锐。因为现在瓶颈不再是生成代码，而是验证代码；不再是 agent 能不能写，而是我们敢不敢信。
+两代工厂的差别不在自动化程度，而在被工业化的对象：
 
-## 三债：技术、认知、意图
+| | 传统软件工厂 | Agent 软件工厂 |
+|---|---|---|
+| 稀缺资源 | 合格程序员的生产率 | 人能验证的变更量 |
+| 标准化对象 | 流程、组件、模板 | 意图、上下文、检查、证据 |
+| 主要风险 | 延期、超支、缺陷 | 跑偏、不可理解、不可追溯 |
+| 人的位置 | 流水线内执行 | 目标、架构、风险和责任 |
 
-我以前在本子上记过一个框架：写代码有三债。
+Addy Osmani 的定义更直接：
 
-技术债体现在代码中，让系统更难更改，复杂度上升。认知债在人脑里，让系统更难懂。意图债在产物里，让人不知道这个代码库是干什么的，于是容易跑偏。
+> “A software factory is many harnessed loops running at once, fed by a queue of work and drained through a review gate into production, with humans owning the whole thing from above.” —— [Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/)
 
-三者的关系不是单向链条，而是互相放大的回路：意图不清，理解就缺失；理解缺失，改动就粗糙；代码越粗糙，越难反推出原始意图。
+工厂不是更大的 agent，而是许多受约束的 loop 共用一个 review gate。
+
+## 2. 三债决定系统为什么跑偏
+
+Margaret-Anne Storey 的 Triple Debt Model 把软件健康拆成三层：
+
+> “technical debt in code, cognitive debt in people, and intent debt in externalized knowledge.” —— [From Technical Debt to Cognitive and Intent Debt](https://arxiv.org/abs/2603.22106)
+
+- **技术债在代码**：系统更难改。
+- **认知债在理解**：系统更难懂。
+- **意图债在产物**：不知道系统为什么这样、应该朝哪里演进。
 
 ![三债回路](./three-debts.svg)
 
-更麻烦的是，AI 可能一边还技术债，一边借认知债和意图债。代码被重构得更整齐了，人却更不懂了，理由也没有留下。
+三者是回路，不是链条。意图不清导致理解缺失，理解缺失导致粗糙改动，代码越粗糙越难反推意图。AI 还会制造一种假象：它能快速重构、还技术债，同时让代码量超过人的理解，并把未记录的理由埋得更深。
 
-意图债的利息，以前在新人入职、老人离职时支付。现在每个 agent 会话、每个并行 agent，都要重新支付一次。
+Addy Osmani 对意图债的判断是：
 
-解决意图债，要把 agent 对话、Markdown 等文件沉淀为工程产物。但对话沉淀不等于意图沉淀，聊天记录只是原料，还要提炼成规约、ADR、验收测试和任务账本。还要区分三种状态：agent 生成、agent 推测、人确认。推测不等于意图，过期产物比没有产物更危险，因为 agent 会自信地照着错地图走。
+> “An agent can’t generate intent, because intent is the one input that has to come from you.” —— [The Intent Debt](https://addyosmani.com/blog/intent-debt/)
 
-解决认知债，要把隐性知识内嵌在开发流程中：模板、检查、示例、默认路径，让正确做法成为最容易的做法。理解本身也是交付物，人不能只验收结果，还要能解释系统为什么这样工作。
+模型可以推测 300ms 防抖是 UX 决定、压测结果还是随手写的数字，但推测不等于意图。更关键的是利息支付方式变了：
 
-路径并不复杂：写意图规约，而不是实现规约；AGENTS.md 应该记录意图账本，而不是堆配置；决策当场记录，做轻量 ADR。能写成测试、类型、状态机的意图，不要只写成散文。
+> “Un-externalized intent used to cost you once in a while, at onboarding or after someone left. Now you pay it every session, multiplied by every agent you run.” —— [The Intent Debt](https://addyosmani.com/blog/intent-debt/)
 
-## 为什么 Agent 难以持久化运行
+Logan Thorneloe 进一步指出，意图债不再需要十年积累：
 
-这里的持久化，不只是跑得久，而是跨长任务、跨会话、跨 agent，持续保持目标、状态和质量。
+> “For legacy code, intent debt takes time to build. With AI, this debt builds within a single task.” —— [Intent Debt and the Future of Work](https://www.aiforswes.com/p/intent-debt-and-the-future-of-work)
 
-第一，上下文不是持久记忆。任务越长，越容易 context rot；新会话开始，agent 又像刚入职的人。
+因此，聊天记录只是原料。意图必须沉淀为受治理的工程产物：意图规约、轻量 ADR、验收测试、任务账本，并区分 agent 生成、agent 推测和人确认。过期产物比没有产物更危险，因为 agent 会照着错地图自信执行。
 
-第二，意图没有外化。代码能说清做了什么，说不清为什么。某个超时、某个特殊分支，到底是业务约束还是历史偶然？Agent 只能猜，猜测写进代码，又会变成下一个 agent 的先例。
+## 3. Agent 难以持久化运行的底层机制
 
-第三，代码库本身就是 agent 的记忆。好的模式会被复制，坏的 workaround 和 lint suppression 也会被复制。一次例外，久而久之就成了惯例。
+Logan 给出的两个机制是：
 
-第四，验证信号太弱。Agent 容易优化“让测试通过”，而不是“让系统长期可维护”。
+> “Agents have no long-term memory outside of what we provide, and single sessions cause context rot, where performance degrades as the amount of information an agent processes increases.” —— [Intent Debt and the Future of Work](https://www.aiforswes.com/p/intent-debt-and-the-future-of-work)
 
-第五，规则靠文字维持。AGENTS.md 写得再长，也依赖模型记住。规则会过期、冲突，还会占上下文。
+展开后是六个问题：
 
-第六，并行放大冲突。生成速度提高十倍，如果验证和合并没有同步提高，只会更快生产待审查债务。
+1. **状态不在模型里**：上下文会压缩、冲突、过期；新会话冷启动。
+2. **意图不在代码里**：代码记录结果，不记录被放弃的选项和约束来源。
+3. **代码库是隐式记忆**：agent 模仿现有模式，坏例子和好例子一起复制。
+4. **奖励信号错位**：测试通过可快速测量，可维护性成本以月和年计。
+5. **文字规则不可靠**：rules 依赖模型记住，且会积累、矛盾、过期。
+6. **并行放大验证债务**：生成可横向扩展，人的注意力不能。
 
-底层机制一句话：代码生成变便宜了，但状态、意图和验证仍然昂贵。Agent 是概率性的局部优化器，却被放进错误会复利的系统里。没有外部状态、硬约束和反馈，它跑得越久，偏离得越远。
+Grok Build 对第三点有一个具体例子：lint suppression 本来是一次合理例外，agent 看到的却是一个能让警告消失的注释。
 
-## 前置四段：把判断放到写代码之前
+> “If it copies that comment whenever the rule gets in its way, the exception starts to behave like a virus.” —— [Reinventing the SDLC around superintelligence](https://grok.com/news/reinvent-the-sdlc-around-superintelligence)
 
-我把判断前置分成四段。
+所以问题不是 agent 不够聪明，而是它被放进了一个状态易失、意图缺失、错误会复利的系统。**生成变便宜了，状态、意图和验证仍然昂贵。**
 
-Product review：解决什么问题，期望的行为是什么，什么不做。
+## 4. 解法一：判断前置，写成产物
 
-System architecture：组件契约、数据模型、约束、失败模式。
+我把前置判断拆成四段：
 
-Program design：类型、方法签名、程序布局、调用关系。
+| 阶段 | 必须回答 | 产物 |
+|---|---|---|
+| Product review | 解决什么问题、期望行为、什么不做 | 意图规约、验收标准 |
+| System architecture | 组件契约、数据模型、约束、失败模式 | 架构决策、状态机 |
+| Program design | 类型、方法签名、程序布局、调用关系 | 接口与类型定义 |
+| Vertical slices | 实施顺序、多仓协调、每片如何验收 | 任务图、检查命令 |
 
-Vertical slices：实施顺序、多仓协调、每一切片如何独立验收。
+目的不是写更厚的文档，而是阻止 agent 在实现中悄悄替人做产品、架构和设计决定。只记录承重决策：改错成本高、逆转成本高、代码本身看不出来的选择。
 
-这四段的意义，是让 agent 开始写代码之前，关键判断已经落到产物里。否则 agent 会在实现过程中替你做产品、架构和设计决定，而且做得悄无声息。
+## 5. 解法二：把判断压进确定性
 
-判断载体也有强弱顺序：架构和 API 最强，其次是类型、lint、测试和 CI，再往下是形式化与运行时验证，然后才是 rules、skills 和 AGENTS.md，最弱的是一次 review 纠正。
+判断载体有强弱顺序。Grok Build 将其概括为倒金字塔：codebase、static analysis、verification、prose、human review。
 
-反复纠正的问题要上移成硬检查，不要继续写提醒。
+> “The further down the pyramid a team relies for a recurring correction, the more often it will have to make it again.” —— [Reinventing the SDLC around superintelligence](https://grok.com/news/reinvent-the-sdlc-around-superintelligence)
 
 ![判断载体强弱](./judgment-layers.svg)
 
-## 现在的软件工厂：长期记忆 Agent + Mio
+Claude Code 团队的说法更硬：
 
-现在的软件工厂，不需要绑定某个具体产品。任何一个带长期记忆的 agent，都可以承担意图层；Mio 这样的 ADE，则承担执行与门禁层。
+> “A never or always in your CLAUDE.md is still up to the model. So if it really can't be broken, it should be a deny rule, a hook or a CI check.” —— [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
 
-长期记忆 agent 负责记得住、想得清：项目目标、用户规矩、历史纠正、未决事项、风险期限。它把一次纠正变成长期规则，把研究结论保存下来，让新会话不用从零开始。
+落地规则只有一条：**同一种纠正出现第二次，就评估能否上移为类型、lint、测试、hook 或 CI。** 能机械判定的，不写提醒；需要判断的，才留给 skill 和 review，并用 eval 验证 skill 是否真的改善结果。
 
-Mio 负责跑得稳、管得住。每个任务有自己的 worktree、terminal 和 browser；任务通过 Run、Task、Dispatch 编排；session 可以恢复，agent 可以交接；intent ledger 记录 decision、why、paths、run、commit、agent 和 model；pipeline gate、review gate 和风险分级决定变更能不能继续；trace ledger 让过程可追溯；factory reflect 统计首次通过率、修复轮次、review 通过率和失败模式，再提出新增检查、意图规则或精简 skill 的建议。
+形式化验证是这一层的上限，不是默认选项。Meta 的 LHL 用 Lean 证明 Apache 路径处理不会生成包含 `.` 或 `..` 段的后缀，但明确承认 semantic gap：
+
+> “If we acknowledge the semantic gap instead of pretending that ‘proofs imply 100% guaranteed bug freedom’ then we'll be on a better path to a more secure cyber-future.” —— [Code Proof For Everybody](https://research.meta.ai/blog/code-proof-for-everybody)
+
+证明只在规约和语义模型内成立。值得证明的是状态复杂、错误昂贵的不变量；普通产品代码优先用类型、property test、differential test 和真实运行证据。
+
+## 6. 解法三：自主权受验证能力约束
+
+Addy Osmani 称之为 back pressure：
+
+> “Back pressure is the rule that you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more.” —— [Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/)
+
+具体分档：
+
+- **可逆**：普通代码、文档、低风险重构，可自动执行，靠 CI 和抽查。
+- **高影响**：auth、billing、migration、公共 API，独立 review 后合并。
+- **不可逆**：删数据、发布、部署、读密钥，deny rule、sandbox、最小权限和人工批准。
+
+验收测试必须先于实现，判卷文件必须受保护。写代码的 agent 不能修改验收标准来让自己通过，也不能只报告“测试通过”；要带回输出、截图、trace 或证明等可判断证据。
+
+## 7. 长期记忆 Agent 与 Mio 的分工
+
+不需要绑定某个产品。任何带长期记忆的 agent 都能承担意图层，Mio 承担执行与门禁层。
 
 ![长期记忆 Agent、Mio 与人的分工](./factory-architecture.svg)
 
-但有些事程序解决不了，必须人来规范：目标是什么，验收标准是什么，哪些路径受保护，风险阈值多严，语义冲突谁裁决，reflect 提案采不采纳，最后谁批准、谁负责。
+长期记忆 agent 保存目标、规矩、纠正、未决事项和风险期限；负责研究、查证、提出意图规约和验收标准。
 
-一句话：程序负责让规则不可绕过，人负责决定规则应该是什么。
+Mio 已有对应的程序器官：
 
-工厂还需要自我改进：在使用中补齐缺失的信息，随模型换代修复过时的规则。失败要分类，是 skill 没写清、环境缺失、API 易误用、检查缺失，还是意图没记录。重复失败沉淀为测试、lint、eval 或环境预装，而不是只沉淀为新规则。规则要有退休机制，模型换代要做 ablation：删掉它，结果会变差吗？Reflect 还要允许 no-change，防止为了改而改。
+- [intent ledger](https://github.com/arookieofc-ai/mio/blob/main/src/shared/intent-ledger/intent-ledger.ts)：记录 decision、why、paths、run、commit、agent、model。
+- [handoff pack](https://github.com/arookieofc-ai/mio/blob/main/src/main/agent-context-handoff/agent-handoff-pack.ts)：跨 agent 交接时保留最初目标和最近状态。
+- [harness policy](https://github.com/arookieofc-ai/mio/blob/main/src/shared/harness/harness-policy.ts)：commit、pre-commit、禁止 `--no-verify` 等硬规则。
+- [change risk classification](https://github.com/arookieofc-ai/mio/blob/main/src/shared/automations/change-risk-classification.ts)：auth、billing、migration、deploy 等路径自动升为 L2。
+- [review policy](https://github.com/arookieofc-ai/mio/blob/main/src/main/code-review/review-policy.ts)：从默认分支读取，变更不能放宽自己的审查。
+- [factory reflect](https://github.com/arookieofc-ai/mio/blob/main/src/shared/automations/factory-reflect.ts)：统计 first-pass、repair rounds、review pass、失败模式，并提出 intent-rule、check-gate、skill-trim；允许 no-change。
 
-指标也不要看 PR 数量和 token 量，要看 first-pass、repair rounds、review 负担和缺陷率。工厂不能止于 merge，线上错误、用户反馈、性能和成本信号还要喂回任务队列，否则只是把债务更快地送到生产环境。
+人保留四件事：目标、验收、风险偏好、最终责任。程序负责让规则不可绕过，人负责决定规则应该是什么。
 
-## 一个真实例子：Mio 的缓存泄漏
+工厂自我改进也不能只加规则。失败先分类：意图没记录、skill 没写清、环境缺失、API 易误用，还是检查缺失。重复失败沉淀为测试、lint、eval 或环境预装；规则定期做 ablation，删掉后结果不变就退休。指标看 first-pass、repair rounds、review 负担和缺陷率，不看 PR 数与 token 量。
 
-最后举一个真实例子。
+## 8. 真实例子：Mio 缓存泄漏
 
 ![Mio 缓存泄漏处理流程](./cache-flow.svg)
 
-第一个信号不是人下的 prompt，而是长期记忆 agent 主动发现：Mio 的 `Sweep idle branch caches` 红了。最近一次实拉全部 63 条缓存，总量 10.67 GB，已经超过 GitHub 的 10 GB 配额。main 本身只有 3.06 GB，超出的部分来自已合并 PR 留下的 merge-ref 缓存。
+信号：`Sweep idle branch caches` 变红。实拉 63 条缓存，总量 **10.67 GB**，超过 GitHub 10 GB 配额；main 只有 **3.06 GB**。
 
-如果只按普通聊天式开发，第一反应就是删掉大缓存。但先写意图规约：目标不是“把数字降下来”，而是“以后每个 PR 合并后不再漏缓存”；约束是不能删 main，不能删仍在 open 的 PR，不能为了清缓存拖慢 CI。
+意图规约：目标不是删到配额以下，而是 PR 合并后不再漏缓存；保护 main 和 open PR；不能以拖慢 CI 为代价。
 
-接着查证据。随后一天里，三个 release PR 每个都留下约 3.38 GB，总量再次到 10.37 GB。再后来又发现，一个普通 PR #457 也留下 3.12 GB。于是根因从“release PR 的问题”修正为：任何跑 rust-tests 的 PR，都会在 `refs/pull/*/merge` 下留下缓存，而 sweep 只清理 `refs/heads/*`，根本碰不到它们。
+证据修正根因：随后一天三个 release PR 各留下约 **3.38 GB**，普通 PR 也留下 **3.12 GB**。问题不是 release，而是任何跑 rust-tests 的 PR 都在 `refs/pull/*/merge` 留下缓存，sweep 只清理 `refs/heads/*`。
 
-这里三债都出现了。技术债是 sweep 覆盖范围错了；认知债是只看总量会误判成 main 太大；意图债是如果不记录“为什么不能只删存量”，下一个 agent 还会重复删除、重复报警。
+三债对应关系很清楚：技术债是 sweep 覆盖范围错误；认知债是只看总量会误判 main 太大；意图债是若不记录“为什么不能只删存量”，下一个 agent 会重复止血。
 
-解决方案因此分两层。存量可以删，但那只是止血；根治是把 sweep 扩大到已合并或已关闭 PR 的 `refs/pull/*/merge`，同时保护 open PR 和 main。这个变更会动 CI，属于受保护路径，所以停在人工批准门前。状态每天都在轮换，昨天的删除选项今天就过期，agent 必须重新实拉，不能拿旧证据执行。
+方案分两层：删存量止血；把 sweep 扩大到已合并或已关闭 PR 的 `refs/pull/*/merge` 根治。变更触碰 CI，属于受保护路径，停在人工批准门。状态持续轮换，旧删除清单过期后必须重新实拉。
 
-验收标准提前写死：第一，dry-run 清单只包含已关闭 PR 的 merge-ref；第二，open PR 和 main 缓存保留；第三，sweep 连续运行不再红；第四，下一个 PR 合并后总量仍低于预算；第五，根因和决策写进 intent ledger，下一个 agent 不用重新猜。
+验收标准：
 
-这个例子里，长期记忆 agent 负责发现风险、保存上下文、修正判断；Mio 负责隔离执行、门禁、trace 和 reflect；人负责批准动 CI。
+1. dry-run 只包含已关闭 PR 的 merge-ref；
+2. main 与 open PR 缓存保留；
+3. sweep 连续运行不再红；
+4. 下一个 PR 合并后总量仍低于预算；
+5. 根因、决策和证据写入 intent ledger。
 
-工厂的价值不是替人按下删除键，而是让每一次删除都知道删什么、为什么删、删完怎么证明没有删错。
+这个例子里，长期记忆 agent 负责发现风险、保存上下文、修正判断；Mio 负责隔离、门禁、trace 和 reflect；人批准动 CI。
 
-## 结尾
+## 9. 结论
 
-传统软件工厂想把软件开发从手艺变成工业。Agent 软件工厂要把 agent 的能力，从一次性的生成，变成可持续、可验证、可追溯的生产系统。
+软件工厂不是让 agent 写更多代码，而是把四件事做成系统：
 
-长期记忆 agent 让系统记得目标、规矩和为什么；Mio 让系统跑得稳、查得清、拦得住；人负责目标和责任。
+1. 意图外化为产物；
+2. 判断压进确定性检查；
+3. 自主权受验证能力约束；
+4. 失败回流为检查、eval 和规则退休。
 
-所以，不要只问 agent 还能多写多少代码。
+没有 spec 不 dispatch，没有 acceptance 不 reproduce，没有 evidence 不 done。
 
-更应该问：我们的系统，还能多可信地承接多少代码？
+不要只问 agent 还能多写多少代码。更应该问：**系统还能多可信地承接多少代码？**
