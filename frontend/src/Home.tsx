@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import DeveloperCard from './DeveloperCard'
-import { awards, CONTACT_EMAIL, experience, featured, GITHUB_URL, metrics, projectSlug, projectTitle, recognition, recognitionCards, upstream } from './siteContent'
+import { awardCertificates, awards, CONTACT_EMAIL, experience, featured, GITHUB_URL, metrics, projectSlug, projectTitle, recognition, recognitionCards, upstream } from './siteContent'
 import { CopyText, PageTitle, SectionHeading } from './ui'
 import { LoadingPosts, PostList } from './PostList'
 import { publicPath, usePosts } from './posts'
@@ -65,6 +65,7 @@ function Profile() {
         <h3>开源协作<span>OPEN SOURCE</span></h3>
         {upstream.map(([repo, area]) => (
           <a key={repo} href={'https://github.com/' + repo} target="_blank" rel="noreferrer">
+            <img className="org-icon" src={publicPath(`/icons/${repo.split('/')[0]}.png`)} alt="" loading="lazy" width="28" height="28" />
             {repo} <span>{area}</span> <ArrowUpRight size={16} />
           </a>
         ))}
@@ -118,6 +119,14 @@ function Recognition() {
             {experience.map(item => <li key={item.title}><strong>{item.title}</strong> — {item.text}</li>)}
             <li>{awards.join(' · ')}</li>
           </ul>
+          <div className="award-thumbs">
+            {[...awardCertificates].reverse().map(award => (
+              <a key={award.date} href={publicPath(award.imageUrl)} target="_blank" rel="noreferrer" title={award.title}>
+                <img src={publicPath(award.imageUrl)} loading="lazy" alt={award.title} />
+                <span>{award.title}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
