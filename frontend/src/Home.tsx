@@ -30,9 +30,9 @@ function Intro() {
       <CircuitFrame />
       <div className="hero-grid">
         <div className="hero-content">
-          <div className="eyebrow">Systems &amp; AI Infrastructure <span>/</span> unixwin 共同维护者</div>
+          <div className="eyebrow">Systems &amp; AI Infrastructure <span>/</span> unixwin 联合创始人</div>
           <h1>arookieofc<span aria-hidden="true">.</span></h1>
-          <p>专注 Windows 底层 POSIX 生态、IDE 核心贡献<br />与本地优先的 AI Agent 工具链。</p>
+          <p>专注 Windows 底层 POSIX 生态、openidea 维护<br />与本地优先的 AI Agent 工具链。</p>
           <div className="hero-links">
             <a className="github" href={GITHUB_URL} target="_blank" rel="noreferrer">
               <svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true">
@@ -58,7 +58,7 @@ function Profile() {
       <div>
         <h2>About me<span>.</span></h2>
         <p>arookieofc，最初的意思是「一个刚学会 C 语言的菜鸟」。</p>
-        <p>我在重庆理工大学，和 <a href="https://github.com/unixwin">@unixwin</a> 的伙伴一起做 Niubash，让 Bash 脚本在 Windows 上也能原生运行。</p>
+        <p>我在重庆理工大学，联合创立了 <a href="https://github.com/unixwin">unixwin</a>，和伙伴一起做 Niubash，让 Bash 脚本在 Windows 上也能原生运行。</p>
         <Link to="/resume" className="text-link">查看简历 <ArrowUpRight size={17} /></Link>
       </div>
       <div className="contributions">

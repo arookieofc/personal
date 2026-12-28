@@ -21,7 +21,7 @@ export default function Resume() {
         <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
         <a href={GITHUB_URL}>github.com/arookieofc</a>
       </div>
-      <p id="now">我和团队一起维护 <a href="https://github.com/unixwin">unixwin</a> 的跨平台工具，也在把 Agent 工作台 ADE 从 Electron 迁到 Tauri。</p>
+      <p id="now">我联合创立并维护 <a href="https://github.com/unixwin">unixwin</a> 的跨平台工具，也在把 Agent 工作台 ADE 从 Electron 迁到 Tauri。</p>
       <section id="timeline">
         <h2>开源经历</h2>
         {timeline.map(item => (
