@@ -11,7 +11,7 @@ function ArticleBody({ path }: { path: string }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     const controller = new AbortController()
-    fetch(path, { signal: controller.signal })
+    fetch(path, { signal: controller.signal, cache: 'no-cache' })
       .then(response => {
         if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
           throw new Error('Post unavailable')

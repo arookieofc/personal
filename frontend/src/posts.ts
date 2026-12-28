@@ -20,7 +20,7 @@ export function postTitle({ title }: Post) {
 }
 
 async function loadIndex() {
-  const response = await fetch(publicPath('posts/posts-manifest.json'))
+  const response = await fetch(publicPath('posts/posts-manifest.json'), { cache: 'no-cache' })
   if (!response.ok) throw new Error(String(response.status))
   const posts: Post[] = await response.json()
   return posts.filter(p => p.status === 'published')
