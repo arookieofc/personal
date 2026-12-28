@@ -33,15 +33,15 @@ export const awardCertificates = [
 
 export const timeline = [
   { date: '2026.12', title: 'Mio（澪）Agent 工作台', text: '基于 Orca 二开的任务级 Agent 工作台，性能/内存优化与移动端配套，已发布 38 个 release。' },
-  { date: '2026.11', title: 'OpenIDEA 协作者', text: '参与版本控制、终端、Agent 和 Markdown 模块的开发，评审社区提交。' },
+  { date: '2026.11', title: 'openidea 维护者', text: '维护版本控制、终端、Agent 和 Markdown 模块，评审社区提交。' },
   { date: '2026.09', title: 'Niubash 上架 WinGet', text: '为 Windows 用户提供安装包，并接入 Windows Terminal。' },
   { date: '2026.06', title: '跨平台开源贡献', text: '为 uutils 和 Microsoft 的 coreutils 修复符号链接与 PowerShell 兼容问题。' },
-  { date: '2026.01', title: '开始维护 unixwin 工具链', text: '从 WinuxCmd 的命令实现开始，随后参与 Niubash 和 rubash 的开发。' },
+  { date: '2026.01', title: '联合创立 unixwin', text: '与伙伴共同创立 unixwin，从 WinuxCmd 的命令实现开始，随后做 Niubash 和 rubash。' },
   { date: '2024.10', title: '开始在 GitHub 写代码', text: '从数据结构和 Java 课程项目开始记录学习过程。' },
 ]
 
 export const upstream = [
-  ['l0ng-ai/openidea', '核心贡献者 · 202 个 PR 已合入（17.3K★）'],
+  ['l0ng-ai/openidea', '维护者 · 202 个 PR 已合入（17.3K★）'],
   ['microsoft/coreutils', '3 个 PR 已合入 · 命令兼容与安装脚本'],
   ['uutils/coreutils', '1 个 PR 已合入 · Windows 目录符号链接'],
   ['nushell/reedline', '1 个 PR 已合入 · 补全菜单的描述位置'],
@@ -59,7 +59,7 @@ export const metrics = [
   {
     value: '202',
     label: 'openidea 已合入 PR',
-    note: 'l0ng-ai/openidea（17.3K★）非作者贡献者中居首',
+    note: 'l0ng-ai/openidea（17.3K★）维护者',
     href: 'https://github.com/l0ng-ai/openidea/pulls?q=is%3Apr+author%3Aarookieofc-dev+is%3Amerged',
   },
   {
@@ -79,7 +79,7 @@ export const metrics = [
 export const recognitionCards = [
   {
     title: 'OpenAI Codex for Open Source',
-    text: '入选维护者 · 6 个月 ChatGPT Pro（2026）',
+    text: '因整体开源贡献入选 · 6 个月 ChatGPT Pro（2026）',
     imageUrl: '/recognition-codex-oss.png',
     alt: 'OpenAI Codex for Open Source 入选邮件：You’re in，6 个月 ChatGPT Pro',
   },
@@ -92,7 +92,7 @@ export const recognitionCards = [
 ]
 
 export const recognition = [
-  'OpenAI Codex for Open Source — 入选维护者，6 个月 ChatGPT Pro（2026，openidea 贡献）',
+  'OpenAI Codex for Open Source — 因整体开源贡献入选，6 个月 ChatGPT Pro（2026）',
   'Qoder Developer Pass (Ultra) — Open Source Pass（2026，openidea 贡献）',
   '小米 MiMo Orbit — 入选计划成员（2026）',
 ]
